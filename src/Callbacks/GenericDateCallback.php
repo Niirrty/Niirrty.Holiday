@@ -48,9 +48,9 @@ class GenericDateCallback implements IDynamicDateCallback
 
     /**
      * The callback must accept a single parameter (the year, required to calculate the date) and must
-     * return the calculated \DateTime value.
+     *                           return the calculated \DateTime value.
      *
-     * @type callable
+     * @var callable
      */
     protected $_callback;
 
@@ -58,7 +58,8 @@ class GenericDateCallback implements IDynamicDateCallback
     /**
      * GenericDateCallback constructor.
      *
-     * @param callable $callback
+     * @param callable $callback The callback must accept a single parameter (the year, required to calculate the date) and must
+     *                           return the calculated \DateTime value.
      */
     public function __construct( callable $callback )
     {
