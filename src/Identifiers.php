@@ -16,127 +16,106 @@ namespace Niirrty\Holiday;
  *
  * @package Niirrty\Holiday
  */
-interface Identifiers
+enum Identifiers : string
 {
 
 
     /**
      * The new years day (yyyy-01-01)
      */
-    public const string NEW_YEAR = 'New Year';
-
+    case NewYear = 'New Year';
     /**
      * Epiphany (Holy 3 kings) (yyyy-01-06)
      */
-    public const string EPIPHANY = 'Epiphany (Holy 3 kings)';
-
+    case Epiphany = 'Epiphany (Holy 3 kings)';
     /**
      * Good Friday (Easter sunday - 2 days)
      */
-    public const string GOOD_FRIDAY = 'Good Friday';
-
+    case GoodFriday = 'Good Friday';
     /**
      * Easter sunday
      */
-    public const string EASTER_SUNDAY = 'Easter Sunday';
-
+    case EasterSunday = 'Easter Sunday';
     /**
      * Easter Monday (Easter sunday + 1 day)
      */
-    public const string EASTER_MONDAY = 'Easter Monday';
-
+    case EasterMonday = 'Easter Monday';
     /**
      * Labor Day / Day of work
      */
-    public const string LABOR_DAY = 'Labor Day';
-
+    case LaborDay = 'Labor Day';
     /**
      * Ascension of Christ (Easter sunday + 39 days)
      */
-    public const string ASCENSION = 'Ascension of Christ';
-
+    case Ascension = 'Ascension of Christ';
     /**
      * Whit Sunday (Easter sunday + 49 days)
      */
-    public const string WHIT_SUNDAY = 'Whit Sunday';
-
+    case WhitSunday = 'Whit Sunday';
     /**
      * Whit Monday (Easter sunday + 50 days)
      */
-    public const string WHIT_MONDAY = 'Whit Monday';
-
+    case WithMonday = 'Whit Monday';
     /**
      * Corpus Christi (Easter sunday + 60 days)
      */
-    public const string CORPUS_CHRISTI = 'Corpus Christi';
-
+    case CorpusChristi = 'Corpus Christi';
     /**
      * Assumption Day (yyyy-08-15)
      */
-    public const string ASSUMPTION = 'Assumption Day';
-
+    case Assumption = 'Assumption Day';
     /**
      * Reformation Day
      */
-    public const string REFORMATION_DAY = 'Reformation Day';
-
+    case ReformationDay = 'Reformation Day';
     /**
      * All Saints' Day (yyyy-11-01)
      */
-    public const string ALL_SAINTS = 'All Saints\' Day';
-
+    case AllSaints = 'All Saints\' Day';
     /**
      * Repentance Day - The wednesday before 11-23 (min: 11-16, max: 11-22)
      */
-    public const string REPENTANCE_DAY = 'Repentance Day';
-
+    case RepentanceDay = 'Repentance Day';
     /**
      * 12-24 : Holy Evening
      */
-    public const string HOLY_EVENING = 'Holy Evening';
-
+    case HolyEvening = 'Holy Evening';
     /**
      * 12-25 : Christmas Day
      */
-    public const string CHRISTMAS_DAY = 'Christmas Day';
-
+    case ChristmasDay = 'Christmas Day';
     /**
      * 12-26 : Boxing Day
      */
-    public const string BOXING_DAY = 'Boxing Day';
-
+    case BoxingDay = 'Boxing Day';
     /**
      * National Day
      */
-    public const string NATIONAL_DAY = 'National Day';
-
+    case NationalDay = 'National Day';
     /**
      * Liberation Day
      */
-    public const string LIBERATION_DAY = 'Liberation Day';
-
+    case LiberationDay = 'Liberation Day';
     /**
      * Day of the victory
      */
-    public const string DAY_OF_VICTORY = 'Day of the victory';
-
+    case DayOfVictory = 'Day of the victory';
     /**
      * The Saint Patrick's Day
      */
-    public const string SAINT_PATRICKS_DAY = 'Saint Patrick\'s Day';
+    case SaintPatricksDay = 'Saint Patrick\'s Day';
 
-    public const string VALENTINES_DAY     = 'Valentine\'s Day';
+    case ValentinesDay = 'Valentine\'s Day';
 
-    public const string CARNIVAL           = 'Carnival';
+    case Carnival = 'Carnival';
 
-    public const string EARLY_SPRING_METEO = 'Early spring - meteorological';
+    case EarlySpringMeteo = 'Early spring - meteorological';
 
-    public const string EARLY_SPRING       = 'Early spring';
+    case EarlySpring = 'Early spring';
 
-    public const string EQUINOX_MARCH      = 'Equinox March';
+    case EquinoxMarch = 'Equinox March';
 
-    public const string EQUINOX_SEPTEMBER  = 'Equinox September';
-
+    case EquinoxSeptember = 'Equinox September';
 
 }
 
