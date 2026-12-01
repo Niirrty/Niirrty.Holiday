@@ -32,8 +32,6 @@ class AdventDateCallback implements IDynamicDateCallback
     /** @var int */
     protected int $_adventDay;
 
-    protected int $_modifyDays;
-
 
     /**
      * AdventDateCallback constructor.
@@ -42,11 +40,10 @@ class AdventDateCallback implements IDynamicDateCallback
      * @param int $modifyDays      The number of optional offset days used to move the date. For example if a
      *                             Date should be calculated that depends to an advent holiday.
      */
-    public function __construct( int $adventDayNumber, int $modifyDays = 0 )
+    public function __construct( int $adventDayNumber, protected int $modifyDays = 0 )
     {
 
         $this->_adventDay = \intval( \min( 6, \max( 1, $adventDayNumber ) ) );
-        $this->_modifyDays = $modifyDays;
 
     }
 
@@ -62,14 +59,14 @@ class AdventDateCallback implements IDynamicDateCallback
     public function calculate( int $year ): \DateTime
     {
 
-        $refDate = new DateTime( $year . '-12-24 00:00:00' );
+        $refDate = new DateTime( \strval( $year ) . '-12-24 00:00:00' );
         $multiplier = 4 - $this->_adventDay;
 
         $refDate->modify( '-' . ( $refDate->getDayNumberOfWeek() + ( $multiplier * 7 ) ) . ' days' );
 
-        if ( 0 !== $this->_modifyDays )
+        if ( 0 !== $this->modifyDays )
         {
-            $refDate->modify( ( $this->_modifyDays > 0 ? '+' : '-' ) . \abs( $this->_modifyDays ) . ' days' );
+            $refDate->modify( ( $this->modifyDays > 0 ? '+' : '-' ) . \abs( $this->modifyDays ) . ' days' );
         }
 
         return $refDate;
