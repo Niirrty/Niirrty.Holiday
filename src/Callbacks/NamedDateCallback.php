@@ -30,14 +30,14 @@ class NamedDateCallback implements IDynamicDateCallback
     /**
      * The named date string prefix (year is pointed after it).
      *
-     * @type string|null
+     * @var string|null
      */
     protected ?string $_prefix;
 
     /**
      * The named date string appendix (year is pointed before it).
      *
-     * @type string|null
+     * @var string|null
      */
     protected ?string $_appendix;
 
