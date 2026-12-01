@@ -1,5 +1,7 @@
 <?php
 
+use Niirrty\Holiday\Callbacks\Enums\Hemisphere;
+use Niirrty\Holiday\Callbacks\Enums\SeasonType;
 use Niirrty\Holiday\Callbacks\NamedDateCallback;
 use Niirrty\Holiday\Callbacks\SeasonDateCallback;
 use Niirrty\Holiday\Definition;
@@ -21,8 +23,7 @@ return [
     #region // Equinox March
     Definition::Create( 'March Equinox' )
         ->setDynamicDateCallback(
-            new SeasonDateCallback( SeasonDateCallback::TYPE_SPRING,
-                SeasonDateCallback::HEMISPHERE_NORTH ) )
+            new SeasonDateCallback( SeasonType::Spring, Hemisphere::North ) )
         ->setIsRestDay( false ),
     #endregion
 
@@ -40,9 +41,7 @@ return [
 
     #region // Summer beginning
     Definition::Create( 'Beginning of Summer' )
-        ->setDynamicDateCallback( new SeasonDateCallback(
-            SeasonDateCallback::TYPE_SUMMER,
-            SeasonDateCallback::HEMISPHERE_NORTH ) )
+        ->setDynamicDateCallback( new SeasonDateCallback( SeasonType::Summer, Hemisphere::North ) )
         ->setIsRestDay( false ),
     #endregion
 
@@ -54,9 +53,7 @@ return [
 
     #region // Equinox September
     Definition::Create( 'September Equinox' )
-        ->setDynamicDateCallback( new SeasonDateCallback(
-            SeasonDateCallback::TYPE_AUTUMN,
-            SeasonDateCallback::HEMISPHERE_NORTH ) )
+        ->setDynamicDateCallback( new SeasonDateCallback( SeasonType::Autumn, Hemisphere::North ) )
         ->setIsRestDay( false ),
     #endregion
 
@@ -80,9 +77,7 @@ return [
 
     #region // Winter beginning
     Definition::Create( 'Beginning of Winter' )
-        ->setDynamicDateCallback( new SeasonDateCallback(
-            SeasonDateCallback::TYPE_WINTER,
-            SeasonDateCallback::HEMISPHERE_NORTH ) )
+        ->setDynamicDateCallback( new SeasonDateCallback( SeasonType::Winter, Hemisphere::North ) )
         ->setIsRestDay( false )
     #endregion
 

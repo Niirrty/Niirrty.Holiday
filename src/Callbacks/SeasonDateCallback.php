@@ -188,7 +188,7 @@ class SeasonDateCallback implements IDynamicDateCallback
 
         if ( 0 !== $diffYears )
         {
-            $refDate->addSeconds( $diffYears * self::DIFFS[ $this->type->value ][ $this->hemisphere->value ] );
+            $refDate = $refDate->addSeconds( $diffYears * self::DIFFS[ $this->type->value ][ $this->hemisphere->value ] );
         }
 
         return $refDate;

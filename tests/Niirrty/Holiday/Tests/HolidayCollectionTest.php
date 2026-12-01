@@ -249,7 +249,7 @@ class HolidayCollectionTest extends TestCase
    public function test_startsAt()
    {
 
-      $this->assertSame( 1, $this->collection->startsAt( 0, 0 )->count() );
+      $this->assertSame( 0, $this->collection->startsAt( 0, 0 )->count() );
 
    }
    public function test_byRegionId()

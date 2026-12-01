@@ -3,6 +3,7 @@
  * @author         Ni Irrty <niirrty+code@gmail.com>
  * @copyright      © 2017-2026, Ni Irrty
  * @since          2017-11-21
+ * @version        2.1.0
  */
 
 
@@ -10,6 +11,7 @@ use Niirrty\Holiday\Callbacks\AdventDateCallback;
 use Niirrty\Holiday\Callbacks\NamedDateCallback;
 use Niirrty\Holiday\Definition;
 use Niirrty\Holiday\DefinitionCollection;
+use Niirrty\Holiday\Identifiers;
 
 
 return DefinitionCollection::Create( 'Österreich', 'at', 'de' )
@@ -39,7 +41,7 @@ return DefinitionCollection::Create( 'Österreich', 'at', 'de' )
 
         #region // Carnival (Easter sunday - 47 days)
         // !-> NICHT ARBEITSFREI! - NOT WORK-FREE!
-        Definition::CreateEasterDepending( 'Carnival', -47 )
+        Definition::CreateEasterDepending( Identifiers::Carnival->value, -47 )
             ->setIsRestDay( false ),
         #endregion
 
@@ -63,19 +65,19 @@ return DefinitionCollection::Create( 'Österreich', 'at', 'de' )
         #endregion
 
         #region // Karfreitag - Good Friday (Easter sunday - 2 days)
-        Definition::CreateEasterDepending( 'Good Friday', -2 )
+        Definition::CreateEasterDepending( Identifiers::GoodFriday->value, -2 )
             ->setDescription(
                 'Feiertag nach Arbeitsruhegesetz nur für Angehörige der Evangelischen Kirche A.B., Evange' .
                 'lischen Kirche H.B., der Altkatholischen Kirche und der Evangelisch-methodistischen Kirche.' ),
         #endregion
 
         #region // Ostersonntag - Easter Sunday…
-        Definition::CreateEasterDepending( 'Easter Sunday', 0 )
+        Definition::CreateEasterDepending( Identifiers::EasterSunday->value, 0 )
             ->setValidRegions( [ 3, 6 ] ),
         #endregion
 
         #region // Ostermontag - Easter Monday (Easter sunday + 1 day)
-        Definition::CreateEasterDepending( 'Easter Monday', 1 ),
+        Definition::CreateEasterDepending( Identifiers::EasterMonday->value, 1 ),
         #endregion
 
         #region // 04-30: Walpurgisnacht - Walpurgis Night
@@ -119,7 +121,7 @@ return DefinitionCollection::Create( 'Österreich', 'at', 'de' )
         #endregion
 
         #region // Fronleichnam - Corpus Christi (Easter sunday + 60 days)
-        Definition::CreateEasterDepending( 'Corpus Christi', 60 ),
+        Definition::CreateEasterDepending(Identifiers::CorpusChristi->value, 60 ),
         #endregion
 
         #region // 06-01: Kindertag - Children's Day
@@ -155,7 +157,7 @@ return DefinitionCollection::Create( 'Österreich', 'at', 'de' )
         #endregion
 
         #region // 10-26 : Nationalfeiertag - National Day
-        Definition::Create( 'National Day' )
+        Definition::Create( Identifiers::NationalDay->value )
             ->setStaticDate( 10, 26 ),
         #endregion
 
@@ -245,12 +247,12 @@ return DefinitionCollection::Create( 'Österreich', 'at', 'de' )
         #endregion
 
         #region // 12-25 : 1. Weihnachtsfeiertag - Christmas Day
-        Definition::Create( 'Christmas Day' )
+        Definition::Create( Identifiers::ChristmasDay->value )
             ->setStaticDate( 12, 25 ),
         #endregion
 
         #region // 12-26 : 2. Weihnachtsfeiertag - Boxing Day
-        Definition::Create( 'Boxing Day' )
+        Definition::Create( Identifiers::BoxingDay->value )
             ->setStaticDate( 12, 26 ),
         #endregion
 

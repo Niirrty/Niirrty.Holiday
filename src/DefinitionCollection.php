@@ -2,7 +2,6 @@
 /**
  * @author         Ni Irrty <niirrty+code@gmail.com>
  * @copyright      © 2017-2026, Ni Irrty
- * @package        Niirrty\Web
  * @since          2017-12-03
  * @version        2.1.0
  */
@@ -21,7 +20,6 @@ use IteratorAggregate;
 use Niirrty\Holiday\Callbacks\EasterDateCallback;
 use Niirrty\Holiday\Callbacks\IDynamicDateCallback;
 use Niirrty\IO\FileNotFoundException;
-use ReturnTypeWillChange;
 
 
 /**
@@ -31,19 +29,19 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
 {
 
 
-    // <editor-fold desc="= = =   P R I V A T E   F I E L D S   = = = = = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   P R I V A T E   F I E L D S   = = = = = = = = = = = = = = = = = = = = = = = = =
 
     /**
      * The country name (e.g. 'Deutschland' or 'United Kingdom')
      *
-     * @type string
+     * @var string
      */
     private string $_countryName;
 
     /**
      * The country ISO 2 char ID (e.g. 'de' or 'fr')
      *
-     * @type string
+     * @var string
      */
     private string $_countryId;
 
@@ -57,7 +55,7 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
     /**
      * All holiday definition records.
      *
-     * @type Definition[]
+     * @var Definition[]
      */
     private array $_data;
 
@@ -67,7 +65,7 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
      *
      * 'easter_sunday' is the only already known predefined callback.
      *
-     * @type array
+     * @var array
      */
     private array $_globalCallbacks;
 
@@ -76,14 +74,14 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
      *
      * It makes sense to define the region names with the default language. :-)
      *
-     * @type array
+     * @var array
      */
     private array $_regions;
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   P U B L I C   C O N S T R U C T O R   = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   P U B L I C   C O N S T R U C T O R   = = = = = = = = = = = = = = = = = = = = =
 
     /**
      * DefinitionCollection constructor.
@@ -104,31 +102,31 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   P U B L I C   M E T H O D S   = = = = = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   P U B L I C   M E T H O D S   = = = = = = = = = = = = = = = = = = = = = = = = =
 
 
-    // <editor-fold desc="= = =   I M P L E M E N T   ' I t e r a t o r A g g r e g a t e '   = = = = = = = = = =">
+    #region = = =   I M P L E M E N T   ' I t e r a t o r A g g r e g a t e '   = = = = = = = = = =
 
     /**
      * Retrieve an external iterator
      *
      * @link  http://php.net/manual/en/iteratoraggregate.getiterator.php
-     * @return ArrayIterator An instance of an object implementing <b>Iterator</b> or <b>Traversable</b>
+     * @return Definition[] An instance of an object implementing <b>Iterator</b> or <b>Traversable</b>
      */
-    #[ReturnTypeWillChange] public function getIterator() : ArrayIterator
+    public function getIterator() : \Traversable
     {
 
         return new ArrayIterator( $this->_data );
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   I M P L E M E N T   ' A r r a y A c c e s s '   = = = = = = = = = = = = = = = =">
+    #region = = =   I M P L E M E N T   ' A r r a y A c c e s s '   = = = = = = = = = = = = = = = =
 
     /**
      * Whether a offset exists.
@@ -139,7 +137,7 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
      *                 was returned.
      * @link  http://php.net/manual/en/arrayaccess.offsetexists.php
      */
-    public function offsetExists( $offset ) : bool
+    public function offsetExists( mixed $offset ) : bool
     {
 
         return isset( $this->_data[ $offset ] );
@@ -154,7 +152,7 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
      * @return Definition
      * @link   http://php.net/manual/en/arrayaccess.offsetget.php
      */
-    public function offsetGet( $offset ) : Definition
+    public function offsetGet( mixed $offset ) : mixed
     {
 
         return $this->_data[ $offset ];
@@ -170,7 +168,7 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
      * @throws \Exception
      * @link   http://php.net/manual/en/arrayaccess.offsetset.php
      */
-    public function offsetSet( $offset, $value ) : void
+    public function offsetSet( mixed $offset, mixed $value ) : void
     {
 
         if ( !( $value instanceof Definition ) )
@@ -196,17 +194,17 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
      *
      * @link  http://php.net/manual/en/arrayaccess.offsetunset.php
      */
-    public function offsetUnset( $offset ) : void
+    public function offsetUnset( mixed $offset ) : void
     {
 
         unset( $this->_data[ $offset ] );
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   I M P L E M E N T   ' C o u n t a b l e '   = = = = = = = = = = = = = = = = = =">
+    #region = = =   I M P L E M E N T   ' C o u n t a b l e '   = = = = = = = = = = = = = = = = = =
 
     /**
      * Count elements of an object.
@@ -221,10 +219,10 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   G E T T E R S   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   G E T T E R S   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
 
     /**
      * Gets a numeric indicated array that defines the names of all regions/provinces/states for current country.
@@ -358,10 +356,10 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   S E T T E R S   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   S E T T E R S   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
 
     /**
      * Sets a numeric indicated array that defines the names of all regions/provinces/states for current country.
@@ -379,10 +377,10 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   O T H E R   P U B L I C   M E T H O D S   = = = = = = = = = = = = = = = = = = =">
+    #region = = =   O T H E R   P U B L I C   M E T H O D S   = = = = = = = = = = = = = = = = = = =
 
     /**
      * Extract the names of all regions with the defined indexes.
@@ -485,12 +483,12 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Removes a registered global callback.
      *
-     * @param string|null $name THe name of the callback. Empty $name will remove all registered callbacks.
+     * @param string|null $name The name of the callback. Empty $name will remove all registered callbacks.
      *
      * @return DefinitionCollection
      * @throws Exception If 'easter_sunday' should be deleted.
      */
-    public function removeGlobalCallback( string $name = null ): DefinitionCollection
+    public function removeGlobalCallback( ?string $name = null ): DefinitionCollection
     {
 
         if ( empty( $name ) )
@@ -572,13 +570,13 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   P U B L I C   S T A T I C   M E T H O D S   = = = = = = = = = = = = = = = = = =">
+    #region = = =   P U B L I C   S T A T I C   M E T H O D S   = = = = = = = = = = = = = = = = = =
 
     /**
      * Creates a new DefinitionCollection instance and returns it.
@@ -596,10 +594,10 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   P R I V A T E   S T A T I C   M E T H O D S   = = = = = = = = = = = = = = = = = =">
+    #region = = =   P R I V A T E   S T A T I C   M E T H O D S   = = = = = = = = = = = = = = = = = =
 
     private static function isValidLanguageId( string|null $languageId ) : bool
     {
@@ -636,7 +634,7 @@ class DefinitionCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
 }

@@ -12,6 +12,8 @@ namespace Niirrty\Holiday\Tests;
 
 
 use Niirrty\ArgumentException;
+use Niirrty\Holiday\Callbacks\Enums\Hemisphere;
+use Niirrty\Holiday\Callbacks\Enums\SeasonType;
 use Niirrty\Holiday\Callbacks\SeasonDateCallback;
 use PHPUnit\Framework\TestCase;
 
@@ -20,32 +22,16 @@ class SeasonDateCallbackTest extends TestCase
 {
 
 
-   public function test_constructException1()
-   {
-
-      $this->expectException( ArgumentException::class );
-
-      new SeasonDateCallback( 'invalid type',  SeasonDateCallback::HEMISPHERE_NORTH );
-
-   }
-   public function test_constructException2()
-   {
-
-      $this->expectException( ArgumentException::class );
-
-      new SeasonDateCallback( SeasonDateCallback::TYPE_WINTER, 'foo' );
-
-   }
    public function test_calculate()
    {
 
       $cbNorth = new SeasonDateCallback(
-         SeasonDateCallback::TYPE_WINTER,
-         SeasonDateCallback::HEMISPHERE_NORTH
+         SeasonType::Winter,
+         Hemisphere::North
       );
       $cbSouth = new SeasonDateCallback(
-         SeasonDateCallback::TYPE_WINTER,
-         SeasonDateCallback::HEMISPHERE_SOUTH
+         SeasonType::Winter,
+         Hemisphere::South
       );
 
       $this->assertSame( '1969-12-22', $cbNorth->calculate( 1969 )->format( 'Y-m-d' ) );

@@ -2,7 +2,6 @@
 /**
  * @author         Ni Irrty <niirrty+code@gmail.com>
  * @copyright      © 2017-2026, Ni Irrty
- * @package        Niirrty\Web
  * @since          2017-12-03
  * @version        2.1.0
  */
@@ -28,12 +27,12 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
 {
 
 
-    // <editor-fold desc="= = =   P R I V A T E   F I E L D S   = = = = = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   P R I V A T E   F I E L D S   = = = = = = = = = = = = = = = = = = = = = = = = =
 
     /**
      * All Holiday records.
      *
-     * @type Holiday[] Array
+     * @var Holiday[] Array
      */
     private array $_data;
 
@@ -42,14 +41,14 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
      *
      * It makes sense to define the region names with the default language. :-)
      *
-     * @type array
+     * @var array
      */
     private array $_regions;
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   P U B L I C   C O N S T R U C T O R   = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   P U B L I C   C O N S T R U C T O R   = = = = = = = = = = = = = = = = = = = = =
 
     /**
      * HolidayCollection constructor.
@@ -67,42 +66,42 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   P U B L I C   M E T H O D S   = = = = = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   P U B L I C   M E T H O D S   = = = = = = = = = = = = = = = = = = = = = = = = =
 
 
-    // <editor-fold desc="= = =   I M P L E M E N T   ' I t e r a t o r A g g r e g a t e '   = = = = = = = = = =">
+    #region = = =   I M P L E M E N T   ' I t e r a t o r A g g r e g a t e '   = = = = = = = = = =
 
     /**
      * Retrieve an external iterator
      *
      * @link  http://php.net/manual/en/iteratoraggregate.getiterator.php
-     * @return ArrayIterator An instance of an object implementing <b>Iterator</b> or <b>Traversable</b>
+     * @return Holiday[] An instance of an object implementing <b>Iterator</b> or <b>Traversable</b>
      */
-    public function getIterator() : ArrayIterator
+    public function getIterator() : \Traversable
     {
 
         return new ArrayIterator( $this->_data );
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   I M P L E M E N T   ' A r r a y A c c e s s '   = = = = = = = = = = = = = = = =">
+    #region = = =   I M P L E M E N T   ' A r r a y A c c e s s '   = = = = = = = = = = = = = = = =
 
     /**
      * Whether a offset exists.
      *
-     * @param int $offset An offset to check for.
+     * @param string $offset An offset to check for.
      *
      * @return boolean true on success or false on failure. The return value will be casted to boolean if non-boolean
      *                 was returned.
      * @link  http://php.net/manual/en/arrayaccess.offsetexists.php
      */
-    public function offsetExists( $offset ) : bool
+    public function offsetExists( mixed $offset ) : bool
     {
 
         return isset( $this->_data[ $offset ] );
@@ -112,12 +111,12 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Offset to retrieve.
      *
-     * @param int $offset The offset to retrieve.
+     * @param string $offset The offset to retrieve.
      *
      * @return Holiday
      * @link   http://php.net/manual/en/arrayaccess.offsetget.php
      */
-    public function offsetGet( $offset ) : Holiday
+    public function offsetGet( mixed $offset ) : mixed
     {
 
         return $this->_data[ $offset ];
@@ -133,7 +132,7 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
      * @throws Exception
      * @link   http://php.net/manual/en/arrayaccess.offsetset.php
      */
-    public function offsetSet( $offset, $value ) : void
+    public function offsetSet( mixed $offset, mixed $value ) : void
     {
 
         if ( !( $value instanceof Holiday ) )
@@ -155,21 +154,21 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Offset to unset.
      *
-     * @param int $offset The offset to unset.
+     * @param string $offset The offset to unset.
      *
      * @link  http://php.net/manual/en/arrayaccess.offsetunset.php
      */
-    public function offsetUnset( $offset ) : void
+    public function offsetUnset( mixed $offset ) : void
     {
 
         unset( $this->_data[ $offset ] );
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   I M P L E M E N T   ' C o u n t a b l e '   = = = = = = = = = = = = = = = = = =">
+    #region = = =   I M P L E M E N T   ' C o u n t a b l e '   = = = = = = = = = = = = = = = = = =
 
     /**
      * Count elements of an object.
@@ -184,10 +183,10 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   G E T T E R S   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   G E T T E R S   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
 
     /**
      * Gets a numeric indicated array that defines the names of all regions/provinces/states for current country.
@@ -325,10 +324,10 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   S E T T E R S   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =">
+    #region = = =   S E T T E R S   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
 
     /**
      * Sets a numeric indicated array that defines the names of all regions/provinces/states for current country.
@@ -383,10 +382,10 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   O T H E R   P U B L I C   M E T H O D S   = = = = = = = = = = = = = = = = = = =">
+    #region = = =   O T H E R   P U B L I C   M E T H O D S   = = = = = = = = = = = = = = = = = = =
 
     /**
      * Extract the names of all regions with the defined indexes.
@@ -441,7 +440,7 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
      * @return bool
      * @throws \Throwable
      */
-    public function containsDate( mixed $date, string &$foundIdentifier = null ): bool
+    public function containsDate( mixed $date, ?string &$foundIdentifier = null ): bool
     {
 
         if ( false === ( $dt = DateTime::Parse( $date ) ) )
@@ -474,7 +473,7 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
      *
      * @return bool
      */
-    public function containsDay( int $month, int $day, string &$foundIdentifier = null ): bool
+    public function containsDay( int $month, int $day, ?string &$foundIdentifier = null ): bool
     {
 
         $dt = DateTime::Create( $this->year, $month, $day );
@@ -716,13 +715,13 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="= = =   P U B L I C   S T A T I C   M E T H O D S   = = = = = = = = = = = = = = = = = =">
+    #region = = =   P U B L I C   S T A T I C   M E T H O D S   = = = = = = = = = = = = = = = = = =
 
     /**
      * Creates a new HolidayCollection instance and returns it.
@@ -740,8 +739,7 @@ class HolidayCollection implements ArrayAccess, IteratorAggregate, Countable
 
     }
 
-
-    // </editor-fold>
+    #endregion
 
 
 }

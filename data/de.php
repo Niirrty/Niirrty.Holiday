@@ -5,6 +5,7 @@
  * @author         Ni Irrty <niirrty+code@gmail.com>
  * @copyright      © 2017-2026, Ni Irrty
  * @since          2017-11-21
+ * @version        2.1.0
  */
 
 

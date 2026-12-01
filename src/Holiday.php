@@ -2,7 +2,6 @@
 /**
  * @author         Ni Irrty <niirrty+code@gmail.com>
  * @copyright      © 2017-2026, Ni Irrty
- * @package        Niirrty\Web
  * @since          2017-12-03
  * @version        2.1.0
  */
@@ -21,35 +20,34 @@ class Holiday
 {
 
 
-    // <editor-fold desc="// –––––––   P R O T E C T E D   F I E L D S   ––––––––––––––––––––––––––––––––––">
-
+    #region –––––––   P R O T E C T E D   F I E L D S   ––––––––––––––––––––––––––––––––––
 
     /**
      * The country wide, unique, holiday identifier. A good idea is to use the english holiday name here. So most people
      * know what holiday means.
      *
-     * @type string
+     * @var string
      */
     protected string $_identifier;
 
     /**
      * The holiday name.
      *
-     * @type string
+     * @var string
      */
     protected string $_name;
 
     /**
      * An optional holiday description.
      *
-     * @type string|null
+     * @var string|null
      */
     protected ?string $_description;
 
     /**
      * The holiday date
      *
-     * @type \Niirrty\Date\DateTime|null
+     * @var \Niirrty\Date\DateTime|null
      */
     protected ?\Niirrty\Date\DateTime $_date;
 
@@ -57,35 +55,35 @@ class Holiday
      * The indexes of all country depending regions where the holiday is valid or [ -1 ] if valid for all regions or if
      * there are no regions
      *
-     * @type array
+     * @var array
      */
     protected array $_regions;
 
     /**
      * The 2 char ISO language ID of the holiday name.
      *
-     * @type string|null
+     * @var string|null
      */
     protected ?string $_languageId;
 
     /**
      * The original holiday date before any move conditions.
      *
-     * @type \Niirrty\Date\DateTime|null
+     * @var \Niirrty\Date\DateTime|null
      */
     protected ?\Niirrty\Date\DateTime $_movedFromDate;
 
     /**
      * Define if the holiday is a rest day (work free day)
      *
-     * @type bool
+     * @var bool
      */
     protected bool $_isRestDay;
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   C O N S T R U C T O R   A N D / O R   D E S T R U C T O R   ––––––––">
+    #region –––––––   C O N S T R U C T O R   A N D / O R   D E S T R U C T O R   ––––––––
 
     /**
      * Holiday constructor.
@@ -107,13 +105,13 @@ class Holiday
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   P U B L I C   M E T H O D S   ––––––––––––––––––––––––––––––––––––––">
+    #region –––––––   P U B L I C   M E T H O D S   ––––––––––––––––––––––––––––––––––––––
 
 
-    // <editor-fold desc="// – – – –   G E T T E R   – – – – – – – – – – –">
+    #region – – – –   G E T T E R   – – – – – – – – – – –
 
     /**
      * Gets the country wide, unique, holiday identifier. A good idea is to use the english holiday name here. So
@@ -225,10 +223,10 @@ class Holiday
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// – – – –   S E T T E R   – – – – – – – – – – –">
+    #region  – – – –   S E T T E R   – – – – – – – – – – –
 
     /**
      * Sets the country home language holiday name.
@@ -363,10 +361,10 @@ class Holiday
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // </editor-fold>
+    #endregion
 
 
 }
