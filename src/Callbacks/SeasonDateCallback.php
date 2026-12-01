@@ -16,7 +16,7 @@ namespace Niirrty\Holiday\Callbacks;
 
 use Niirrty\ArgumentException;
 use Niirrty\Date\DateTime;
-use function in_array;
+use Niirrty\Holiday\Callbacks\Enums\{Hemisphere,SeasonType};
 
 
 /**
@@ -39,21 +39,21 @@ class SeasonDateCallback implements IDynamicDateCallback
      * The differences in seconds, of the different season starts and usable Hemispheres
      */
     private const array DIFFS = [
-        self::TYPE_SPRING => [
-            self::HEMISPHERE_NORTH => 31556942,
-            self::HEMISPHERE_SOUTH => 31556911,
+        SeasonType::Spring->value => [
+            Hemisphere::North->value => 31556942,
+            Hemisphere::South->value => 31556911,
         ],
-        self::TYPE_SUMMER => [
-            self::HEMISPHERE_NORTH => 31556877,
-            self::HEMISPHERE_SOUTH => 31556973,
+        SeasonType::Summer->value => [
+            Hemisphere::North->value => 31556877,
+            Hemisphere::South->value => 31556973,
         ],
-        self::TYPE_AUTUMN => [
-            self::HEMISPHERE_NORTH => 31556911,
-            self::HEMISPHERE_SOUTH => 31556942,
+        SeasonType::Autumn->value => [
+            Hemisphere::North->value => 31556911,
+            Hemisphere::South->value => 31556942,
         ],
-        self::TYPE_WINTER => [
-            self::HEMISPHERE_NORTH => 31556973,
-            self::HEMISPHERE_SOUTH => 31556877,
+        SeasonType::Winter->value => [
+            Hemisphere::North->value => 31556973,
+            Hemisphere::South->value => 31556877,
         ],
     ];
 
@@ -61,42 +61,42 @@ class SeasonDateCallback implements IDynamicDateCallback
      * The known reference dates for year ranges 1700-1899 and 1900-2099
      */
     private const array REFERENCES = [
-        'spring' => [
-            'north' => [
+        SeasonType::Spring->value => [
+            Hemisphere::North->value => [
                 [ 'min-year' => 1700, 'max-year' => 1899, 'date' => '1805-03-21 00:57:00 UTC' ],
                 [ 'min-year' => 1900, 'max-year' => 2099, 'date' => '2005-03-20 11:33:19 UTC' ],
             ],
-            'south' => [
+            Hemisphere::South->value => [
                 [ 'min-year' => 1700, 'max-year' => 1899, 'date' => '1805-09-23 11:22:30 UTC' ],
                 [ 'min-year' => 1900, 'max-year' => 2099, 'date' => '2005-09-22 22:16:34 UTC' ],
             ],
         ],
-        'summer' => [
-            'north' => [
+        SeasonType::Summer->value => [
+            Hemisphere::North->value => [
                 [ 'min-year' => 1700, 'max-year' => 1899, 'date' => '1805-06-21 21:42:30 UTC' ],
                 [ 'min-year' => 1900, 'max-year' => 2099, 'date' => '2005-06-21 06:39:11 UTC' ],
             ],
-            'south' => [
+            Hemisphere::South->value => [
                 [ 'min-year' => 1700, 'max-year' => 1899, 'date' => '1805-12-21 05:06:30 UTC' ],
                 [ 'min-year' => 1900, 'max-year' => 2099, 'date' => '2005-12-21 18:34:51 UTC' ],
             ],
         ],
-        'autumn' => [
-            'north' => [
+        SeasonType::Autumn->value => [
+            Hemisphere::North->value => [
                 [ 'min-year' => 1700, 'max-year' => 1899, 'date' => '1805-09-23 11:22:30 UTC' ],
                 [ 'min-year' => 1900, 'max-year' => 2099, 'date' => '2005-09-22 22:16:34 UTC' ],
             ],
-            'south' => [
+            Hemisphere::South->value => [
                 [ 'min-year' => 1700, 'max-year' => 1899, 'date' => '1805-03-21 00:57:30 UTC' ],
                 [ 'min-year' => 1900, 'max-year' => 2099, 'date' => '2005-03-20 11:33:19 UTC' ],
             ],
         ],
-        'winter' => [
-            'north' => [
+        SeasonType::Winter->value => [
+            Hemisphere::North->value => [
                 [ 'min-year' => 1700, 'max-year' => 1899, 'date' => '1805-12-21 05:06:30 UTC' ],
                 [ 'min-year' => 1900, 'max-year' => 2099, 'date' => '2005-12-21 18:34:51 UTC' ],
             ],
-            'south' => [
+            Hemisphere::South->value => [
                 [ 'min-year' => 1700, 'max-year' => 1899, 'date' => '1805-06-21 21:42:30 UTC' ],
                 [ 'min-year' => 1900, 'max-year' => 2099, 'date' => '2005-06-21 06:39:11 UTC' ],
             ],
@@ -107,104 +107,34 @@ class SeasonDateCallback implements IDynamicDateCallback
      * Default month and day for years, not covered by the REFERENCES list.
      */
     private const array DEFAULTS = [
-        self::TYPE_SPRING => [
-            self::HEMISPHERE_NORTH => '-03-21 12:00:00 UTC',
-            self::HEMISPHERE_SOUTH => '-09-22 12:00:00 UTC',
+        SeasonType::Spring->value => [
+            Hemisphere::North->value => '-03-21 12:00:00 UTC',
+            Hemisphere::South->value => '-09-22 12:00:00 UTC',
         ],
-        self::TYPE_SUMMER => [
-            self::HEMISPHERE_NORTH => '-06-21 12:00:00 UTC',
-            self::HEMISPHERE_SOUTH => '-12-21 12:00:00 UTC',
+        SeasonType::Summer->value => [
+            Hemisphere::North->value => '-06-21 12:00:00 UTC',
+            Hemisphere::South->value => '-12-21 12:00:00 UTC',
         ],
-        self::TYPE_AUTUMN => [
-            self::HEMISPHERE_NORTH => '-09-22 12:00:00 UTC',
-            self::HEMISPHERE_SOUTH => '-03-20 12:00:00 UTC',
+        SeasonType::Autumn->value => [
+            Hemisphere::North->value => '-09-22 12:00:00 UTC',
+            Hemisphere::South->value => '-03-20 12:00:00 UTC',
         ],
-        self::TYPE_WINTER => [
-            self::HEMISPHERE_NORTH => '-12-21 12:00:00 UTC',
-            self::HEMISPHERE_SOUTH => '-06-21 12:00:00 UTC',
+        SeasonType::Winter->value => [
+            Hemisphere::North->value => '-12-21 12:00:00 UTC',
+            Hemisphere::South->value => '-06-21 12:00:00 UTC',
         ],
     ];
-
-    /**
-     * Spring type.
-     */
-    public const string TYPE_SPRING = 'spring';
-
-    /**
-     * Summer season type.
-     */
-    public const string TYPE_SUMMER = 'summer';
-
-    /**
-     * Autumn season type.
-     */
-    public const string TYPE_AUTUMN = 'autumn';
-
-    /**
-     * Winter season type.
-     */
-    public const string TYPE_WINTER = 'winter';
-
-    /**
-     * All known season types.
-     */
-    public const array KNOWN_TYPES = [ self::TYPE_SPRING, self::TYPE_SUMMER, self::TYPE_AUTUMN, self::TYPE_WINTER ];
-
-    /**
-     * The northern hemisphere
-     */
-    public const string HEMISPHERE_NORTH = 'north';
-
-    /**
-     * The south hemisphere
-     */
-    public const string HEMISPHERE_SOUTH = 'south';
-
-    /**
-     * All known hemispheres.
-     */
-    public const array KNOWN_HEMISPHERES = [ self::HEMISPHERE_NORTH, self::HEMISPHERE_SOUTH ];
-
-
-    /**
-     * The season type (see ::TYPE_* class constants)
-     *
-     * @type string
-     */
-    protected string $_type;
-
-    /**
-     * The hemisphere (see ::HEMISPHERE_* class constants)
-     *
-     * @type string
-     */
-    protected string $_hemisphere;
 
 
     /**
      * SeasonDateCallback constructor.
      *
-     * @param string $type       The season type (see ::TYPE_* class constants)
-     * @param string $hemisphere The hemisphere (see ::HEMISPHERE_* class constants)
+     * @param SeasonType $type       The season type
+     * @param Hemisphere $hemisphere The hemisphere
      *
      * @throws ArgumentException
      */
-    public function __construct( string $type, string $hemisphere )
-    {
-
-        if ( !in_array( $type, self::KNOWN_TYPES ) )
-        {
-            throw new ArgumentException( 'type', $type, 'Unknown season type.' );
-        }
-        if ( !in_array( $hemisphere, self::KNOWN_HEMISPHERES ) )
-        {
-            throw new ArgumentException( 'hemisphere', $hemisphere, 'Unknown hemisphere.' );
-        }
-
-        $this->_type = $type;
-        $this->_hemisphere = $hemisphere;
-
-    }
+    public function __construct( protected SeasonType $type, protected Hemisphere $hemisphere ) {}
 
 
     /**
@@ -218,14 +148,14 @@ class SeasonDateCallback implements IDynamicDateCallback
     public function calculate( int $year ): \DateTime
     {
 
-        if ( self::HEMISPHERE_NORTH === $this->_hemisphere && $year > 1499 && $year < 2150 )
+        if ( Hemisphere::North === $this->hemisphere && $year > 1499 && $year < 2150 )
         {
-            return match ( $this->_type )
+            return match ( $this->type )
             {
-                self::TYPE_SPRING => new \DateTime( $year . '-03-' . self::SPRING_DAYS[ $year ] . ' 00:00:00 UTC' ),
-                self::TYPE_SUMMER => new \DateTime( $year . '-06-' . self::SUMMER_DAYS[ $year ] . ' 00:00:00 UTC' ),
-                self::TYPE_AUTUMN => new \DateTime( $year . '-09-' . self::AUTUMN_DAYS[ $year ] . ' 00:00:00 UTC' ),
-                default           => new \DateTime( $year . '-12-' . self::WINTER_DAYS[ $year ] . ' 00:00:00 UTC' ),
+                SeasonType::Spring => new \DateTime( (string)$year . '-03-' . self::SPRING_DAYS[ $year ] . ' 00:00:00 UTC' ),
+                SeasonType::Summer => new \DateTime( (string)$year . '-06-' . self::SUMMER_DAYS[ $year ] . ' 00:00:00 UTC' ),
+                SeasonType::Autumn => new \DateTime( (string)$year . '-09-' . self::AUTUMN_DAYS[ $year ] . ' 00:00:00 UTC' ),
+                default            => new \DateTime( (string)$year . '-12-' . self::WINTER_DAYS[ $year ] . ' 00:00:00 UTC' ),
             };
         }
 
@@ -233,7 +163,7 @@ class SeasonDateCallback implements IDynamicDateCallback
         $idx = 0;
 
         // Search the index of the reference date that covers the defined year
-        foreach ( self::REFERENCES[ $this->_type ][ $this->_hemisphere ] as $reference )
+        foreach ( self::REFERENCES[ $this->type->value ][ $this->hemisphere->value ] as $reference )
         {
             if ( 0 > $foundIdx && $reference[ 'min-year' ] <= $year && $reference[ 'max-year' ] >= $year )
             {
@@ -246,19 +176,19 @@ class SeasonDateCallback implements IDynamicDateCallback
         if ( $foundIdx < 0 )
         {
             // There is no calculation available for defined year => use the static default date
-            return new \DateTime( $year . self::DEFAULTS[ $this->_type ][ $this->_hemisphere ] );
+            return new \DateTime( $year . self::DEFAULTS[ $this->type->value ][ $this->hemisphere->value ] );
         }
 
         // The reference date was found => Init it as DateTime instance
         $refDate = new DateTime(
-            \strval( self::REFERENCES[ $this->_type ][ $this->_hemisphere ][ $foundIdx ][ 'date' ] ) );
+            \strval( self::REFERENCES[ $this->type->value ][ $this->hemisphere->value ][ $foundIdx ][ 'date' ] ) );
 
         // Calculate the difference in year (can be also negative!)
         $diffYears = $year - $refDate->year;
 
         if ( 0 !== $diffYears )
         {
-            $refDate->addSeconds( $diffYears * self::DIFFS[ $this->_type ][ $this->_hemisphere ] );
+            $refDate->addSeconds( $diffYears * self::DIFFS[ $this->type->value ][ $this->hemisphere->value ] );
         }
 
         return $refDate;
