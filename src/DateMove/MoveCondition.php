@@ -25,21 +25,20 @@ class MoveCondition implements IMoveCondition
 {
 
 
-    // <editor-fold desc="// –––––––   P R O T E C T E D   F I E L D S   ––––––––––––––––––––––––––––––––––">
-
+    #region –––––––   P R O T E C T E D   F I E L D S   ––––––––––––––––––––––––––––––––––
 
     /**
      * The date move condition callback. It must accept a single parameter of type {@see \DateTime} and must return
      * boolean (true if the condition matches the date, false otherwise)
      *
-     * @type callable
+     * @var callable
      */
     protected $_conditionCallback;
 
     /**
      * How many days a date should be moved if the condition matches the checked date
      *
-     * @type int
+     * @var int
      */
     protected int $_moveDays;
 
@@ -48,7 +47,7 @@ class MoveCondition implements IMoveCondition
      *
      * A empty array or [ -1 ] means holidays of all regions handle this condition
      *
-     * @type array
+     * @var array
      */
     protected array $_acceptedRegions = [ -1 ];
 
@@ -67,10 +66,10 @@ class MoveCondition implements IMoveCondition
      */
     protected static $isMonday   = null;
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   C O N S T R U C T O R   A N D / O R   D E S T R U C T O R   ––––––––">
+    #region –––––––   C O N S T R U C T O R   A N D / O R   D E S T R U C T O R   ––––––––
 
     /**
      * Init a new HolidayMover instance.
@@ -85,13 +84,13 @@ class MoveCondition implements IMoveCondition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   P U B L I C   M E T H O D S   ––––––––––––––––––––––––––––––––––––––">
+    #region –––––––   P U B L I C   M E T H O D S   ––––––––––––––––––––––––––––––––––––––
 
 
-    // <editor-fold desc="// – – – –   G E T T E R   – – – – – – – – – – –">
+    #region – – – –   G E T T E R   – – – – – – – – – – –
 
     /**
      * Gets the Condition callback. It must accept a single parameter of type {@see \DateTime}
@@ -132,10 +131,10 @@ class MoveCondition implements IMoveCondition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// – – – –   S E T T E R   – – – – – – – – – – –">
+    #region – – – –   S E T T E R   – – – – – – – – – – –
 
     /**
      * Set the Condition callable. It must accept a single parameter of type {@see \DateTime}
@@ -188,10 +187,10 @@ class MoveCondition implements IMoveCondition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// – – – –   O T H E R   – – – – – – – – – – – –">
+    #region – – – –   O T H E R   – – – – – – – – – – – –
 
     /**
      * Gets if the current date move implementation condition matches the defined date.
@@ -272,13 +271,13 @@ class MoveCondition implements IMoveCondition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   P U B L I C   S T A T I C   M E T H O D S   ––––––––––––––––––––––––">
+    #region –––––––   P U B L I C   S T A T I C   M E T H O D S   ––––––––––––––––––––––––
 
     /**
      * Creates a new date move.
@@ -345,22 +344,26 @@ class MoveCondition implements IMoveCondition
         {
 
             return 6 === ( (int) $date->format( 'w' ) );
+
         };
+
         self::$isSunday = function ( DateTime $date ): bool
         {
 
             return 0 === ( (int) $date->format( 'w' ) );
+
         };
+
         self::$isMonday = function ( DateTime $date ): bool
         {
 
             return 1 === ( (int) $date->format( 'w' ) );
+
         };
 
     }
 
-
-    // </editor-fold>
+    #endregion
 
 
 }
