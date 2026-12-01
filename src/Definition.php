@@ -24,44 +24,44 @@ class Definition
 {
 
 
-    // <editor-fold desc="// –––––––   P R I V A T E   F I E L D S   ––––––––––––––––––––––––––––––––––––––">
+    #region –––––––   P R I V A T E   F I E L D S   ––––––––––––––––––––––––––––––––––––––
 
     /**
-     * @type array
+     * @var array
      */
     private array $_calculatedHolidays = [];
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   P R O T E C T E D   F I E L D S   ––––––––––––––––––––––––––––––––––">
+    #region –––––––   P R O T E C T E D   F I E L D S   ––––––––––––––––––––––––––––––––––
 
     /**
      * The country wide, unique, holiday identifier. A good idea is to use the english holiday name here. So most people
      * know what holiday means.
      *
-     * @type string
+     * @var string
      */
     protected string $_identifier;
 
     /**
      * The holiday date month or NULL if the holiday is not static.
      *
-     * @type int|null
+     * @var int|null
      */
     protected ?int $_month;
 
     /**
      * The holiday date day of month or NULL if the holiday is not static.
      *
-     * @type int|null
+     * @var int|null
      */
     protected ?int $_day;
 
     /**
      * The callback for calculate a dynamic date.
      *
-     * @type IDynamicDateCallback|null
+     * @var IDynamicDateCallback|null
      */
     protected ?IDynamicDateCallback $_dynamicDate;
 
@@ -70,35 +70,35 @@ class Definition
      * the final holiday date in combination with the difference days value. The callback function
      * must be registered globally by defined name.
      *
-     * @type string|null
+     * @var string|null
      */
     protected ?string $_baseCallbackName;
 
     /**
      * The country-depending default ISO 2 char language ID for holidays.
      *
-     * @type string
+     * @var string
      */
-    protected string $_defaultLanguageId;
+    protected string $_defaultLanguageId = '';
 
     /**
      * An optional holiday description.
      *
-     * @type string|null
+     * @var string|null
      */
     protected ?string $_description;
 
     /**
      * The year, where the holiday starts to be valid. NULL means no restriction.
      *
-     * @type int|null
+     * @var int|null
      */
     protected ?int $_validFromYear;
 
     /**
      * The year, where the holiday ends to be valid. NULL means no restriction.
      *
-     * @type int|null
+     * @var int|null
      */
     protected ?int $_validToYear;
 
@@ -108,7 +108,7 @@ class Definition
      * Only the first matching condition moves the date. If you want to let move the date by all matching conditions
      * one by one, you have to set MoveAllMatches to true.
      *
-     * @type array
+     * @var array
      */
     protected array $_moveConditions;
 
@@ -116,7 +116,7 @@ class Definition
      * Set it to TRUE if you want handle the changes of all matching move conditions. With default FALSE, only the first
      * matching condition moves the date.
      *
-     * @type bool
+     * @var bool
      */
     protected bool $_moveAllMatches;
 
@@ -124,7 +124,7 @@ class Definition
      * The optional callback to validate the current holiday definition date. If defined it must check the current
      * used date and should return TRUE if the date is valid, FALSE otherwise.
      *
-     * @type callable|null
+     * @var callable|null
      */
     protected $_validationCallback;
 
@@ -132,14 +132,14 @@ class Definition
      * The indexes of all country-depending regions where the holiday is valid or [ -1 ] if valid for all regions or if
      * there are no regions
      *
-     * @type array
+     * @var array
      */
     protected array $_regions;
 
     /**
      * Define if the holiday is a rest day (work free day)
      *
-     * @type bool
+     * @var bool
      */
     protected bool $_isRestDay;
 
@@ -152,10 +152,10 @@ class Definition
      */
     protected ?Definition $_extension = null;
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   C O N S T R U C T O R   A N D / O R   D E S T R U C T O R   ––––––––">
+    #region –––––––   C O N S T R U C T O R   A N D / O R   D E S T R U C T O R   ––––––––
 
     /**
      * HolidayDefinition constructor.
@@ -183,13 +183,13 @@ class Definition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   P U B L I C   M E T H O D S   ––––––––––––––––––––––––––––––––––––––">
+    #region –––––––   P U B L I C   M E T H O D S   ––––––––––––––––––––––––––––––––––––––
 
 
-    // <editor-fold desc="// – – – –   G E T T E R   – – – – – – – – – – –">
+    #region – – – –   G E T T E R   – – – – – – – – – – –
 
     /**
      * Gets the country wide, unique, holiday identifier. A good idea is to use the english holiday name here. So
@@ -257,6 +257,12 @@ class Definition
      *
      * @return string
      */
+    public function getDefaultLanguageId() : string
+    {
+
+        return $this->_defaultLanguageId;
+
+    }
 
     /**
      * Get the name of the callback, used to calculate an specific base date that will be used to build
@@ -281,7 +287,7 @@ class Definition
     public function hasBaseCallbackName(): bool
     {
 
-        return !empty( $this->_baseCallbackName );
+        return false === empty( $this->_baseCallbackName );
 
     }
 
@@ -413,10 +419,10 @@ class Definition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// – – – –   S E T T E R   – – – – – – – – – – –">
+    #region – – – –   S E T T E R   – – – – – – – – – – –
 
     /**
      * Sets an optional holiday description.
@@ -724,7 +730,7 @@ class Definition
     }
 
     /**
-     * Adds the index of a country depending on region where the holiday is valid or [ -1 ] if valid for all regions.
+     * Adds the index of a country depending on region where the holiday is valid or -1 if valid for all regions.
      *
      * @param int $regionIndex
      *
@@ -857,10 +863,10 @@ class Definition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// – – – –   O T H E R   – – – – – – – – – – – –">
+    #region – – – –   O T H E R   – – – – – – – – – – – –
 
     /**
      * Gets if the region with defined region index is valid for current holiday definition.
@@ -1085,13 +1091,13 @@ class Definition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   P R O T E C T E D   M E T H O D S   ––––––––––––––––––––––––––––––––">
+    #region –––––––   P R O T E C T E D   M E T H O D S   ––––––––––––––––––––––––––––––––
 
     protected function moveDateByConditions( \DateTime $date ): \DateTime
     {
@@ -1114,10 +1120,10 @@ class Definition
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
-    // <editor-fold desc="// –––––––   P U B L I C   S T A T I C   M E T H O D S   ––––––––––––––––––––––––">
+    #region –––––––   P U B L I C   S T A T I C   M E T H O D S   ––––––––––––––––––––––––
 
     /**
      * Creates a regular Holiday definition.
@@ -1156,12 +1162,12 @@ class Definition
     public static function CreateNewYear(): Definition
     {
 
-        return Definition::Create( 'New Year' )
+        return Definition::Create( Identifiers::NewYear->value )
                          ->setStaticDate( 1, 1 );
 
     }
 
-    // </editor-fold>
+    #endregion
 
 
 }
