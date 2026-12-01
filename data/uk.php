@@ -1,9 +1,9 @@
 <?php
 /**
  * @author         Ni Irrty <niirrty+code@gmail.com>
- * @copyright  (c) 2017, Ni Irrty
+ * @copyright      © 2017-2026, Ni Irrty
  * @since          2017-11-21
- * @version        0.1.0alpha (AK47)
+ * @version        2.1.0
  */
 
 

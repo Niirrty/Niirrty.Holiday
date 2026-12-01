@@ -3,7 +3,7 @@
  * Includes now also none work free holidays
  *
  * @author         Ni Irrty <niirrty+code@gmail.com>
- * @copyright  (c) 2017, Ni Irrty
+ * @copyright      © 2017-2026, Ni Irrty
  * @since          2025-03-11
  */
 

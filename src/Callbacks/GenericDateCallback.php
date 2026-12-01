@@ -1,10 +1,10 @@
 <?php
 /**
  * @author         Ni Irrty <niirrty+code@gmail.com>
- * @copyright      © 2017-2020, Ni Irrty
+ * @copyright      © 2017-2026, Ni Irrty
  * @license        MIT
  * @since          2018-05-01
- * @version        1.3.0
+ * @version        2.1.0
  */
 
 

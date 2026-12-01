@@ -1,10 +1,10 @@
 <?php
 /**
  * @author         Ni Irrty <niirrty+code@gmail.com>
- * @copyright      © 2017-2020, Ni Irrty
+ * @copyright      © 2017-2026, Ni Irrty
  * @package        Niirrty\Web
  * @since          2017-12-03
- * @version        1.3.0
+ * @version        2.1.0
  */
 
 
@@ -71,7 +71,7 @@ class CountryDefinitionsFactory
         {
             throw new FileFormatException(
                 $file,
-                'Invalid country "' . $countryId . '" holiday definitions file. Include fails!',
+                'Invalid country "' . $countryId . '" holiday definitions file. Include fails! ' . $ex->getMessage(),
                 256,
                 $ex
             );
